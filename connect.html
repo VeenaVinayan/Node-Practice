@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <h2>WebSocket</h2>
+    </header>
+    <main>
+        <h3>Make a connection</h3>
+        <p id="p1"></p>
+    </main>
+    <script>
+        const ws = new WebSocket("ws://localhost:3000");
+
+        ws.onopen = () =>{
+             console.log("Connected to Websocket server");
+             ws.send('Hello from browser');
+        }
+        ws.onmessage = (event) =>{
+             console.log("Message from server ::",event.data);
+             document.getElementById('p1').innerHTML=event.data;
+        }
+        ws.onclose = () =>{
+            console.log("Disconnectes from server");
+        }
+    </script>
+</body>
+</html>
